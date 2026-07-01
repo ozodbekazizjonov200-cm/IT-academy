@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamonaviy IT & tillar akademiyasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* Yo'nalishlar (Grid) */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 1rem;
+        }
+
+        .direction-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .direction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .direction-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.2);
+        }
+
+        .direction-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .direction-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .direction-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Dynamic Info Section */
+        .details-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 1rem;
+            display: none; /* JavaScript orqali ochiladi */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .details-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .teacher-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .teacher-info {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        .teacher-badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .teacher-card h4 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .teacher-card .experience {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-box {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-top: auto;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .price-row:last-child {
+            margin-bottom: 0;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .price-value {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .price-value.highlight {
+            color: #10b981; /* Yashil rang oylik daromad uchun */
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.3rem; }
+            .direction-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">NEXTGEN.IT</div>
+        <h1>Kelajak Kasblarini <span>Biz Bilan</span> O'rganing</h1>
+        <p>O'zingizga mos yo'nalishni tanlang, professional ustozlardan ta'lim oling va yuqori daromadli mutaxassisga aylaning.</p>
+
+        <div class="directions-grid">
+            <div class="direction-card" onclick="showDirection('programming')">
+                <i class="fa-solid fa-code"></i>
+                <h3>Dasturlash</h3>
+                <p>Full-stack dasturlashni organasiz</p>
+            </div>
+            <div class="direction-card" onclick="showDirection('english')">
+                <i class="fa-solid fa-language"></i>
+                <h3>Ingliz Tili</h3>
+                <p>IELTS, CEFR</p>
+            </div>
+            <div class="direction-card" onclick="showDirection('russian')">
+                <i class="fa-solid fa-earth-europe"></i>
+                <h3>Rus Tili</h3>
+                <p>russ tilini organasiz</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="details" class="details-section">
+        <h2 class="section-title" id="section-title">Kurs Ma'lumotlari</h2>
+        <div class="teachers-grid" id="teachers-container">
+            </div>
+    </section>
+
+    <script>
+        // Kurslar haqida ma'lumotlar bazasi (Obyekt)
+        const data = {
+            programming: {
+                title: "Dasturlash Yo'nalishi Ustozlari",
+                price: "500 000 so'm",
+                salary: "8 000 000 - 15 000 000 so'm",
+                teachers: [
+                    { name: "Maxhak aka", exp: "5 yillik tajriba, Front-end Developer"},
+                    { name: "Dostonbek Iskandarov", exp: "3 yillik tajriba, Backend Developer"}," }
+                ]
+            },
+            english: {
+                title: "Ingliz Tili Yo'nalishi Ustozlari",
+                price: "300 000 so'm",
+                salary: "5 000 000 - 9 000 000 so'm",
+                teachers: [
+                    { name: "Doniyorbek ", exp: "kop" }
+                ]
+            },
+            russian: {
+                title: "Rus Tili Yo'nalishi Ustozlari",
+                price: "300 000 so'm",
+                salary: "5 000 000 - 8 000 000 so'm",
+                teachers: [
+                    { name: "riyana", exp: "1 yil" }
+                ]
+            },
+
+
+        function showDirection(directionKey) {
+            const selected = data[directionKey];
+            const container = document.getElementById('teachers-container');
+            const section = document.getElementById('details');
+
+            // Sarlavhani yangilash
+            document.getElementById('section-title').innerText = selected.title;
+
+            // Ichidagi ustozlarni generatsiya qilish
+            container.innerHTML = '';
+            selected.teachers.forEach(teacher => {
+                container.innerHTML += `
+                    <div class="teacher-card">
+                        <div class="teacher-info">
+                            <span class="teacher-badge">${teacher.badge}</span>
+                            <h4>${teacher.name}</h4>
+                            <p class="experience"><i class="fa-solid fa-briefcase"></i> ${teacher.exp}</p>
+
+                            <div class="price-box">
+                                <div class="price-row">
+                                    <span class="price-label">Kurs narxi (Oylik):</span>
+                                    <span class="price-value">${selected.price}</span>
+                                </div>
+                                <div class="price-row">
+                                    <span class="price-label">Bitiruvchilar oyligi:</span>
+                                    <span class="price-value highlight"><i class="fa-solid fa-wallet"></i> ${selected.salary}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Sektsiyani ko'rsatish va chiroyli animatsiya bilan pastga surish
+            section.classList.add('active');
+
+            // Sahifani sektsiyaga tekislash
+            setTimeout(() => {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>

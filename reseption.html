@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Academy — Reseption Tizimi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100px;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        button {
+            width: 100%;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #4338ca;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .badge {
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #94a3b8;
+            padding: 4px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>IT ACADEMY</h1>
+        <p>Resepshen — Talabalarni ro'yxatga olish tizimi</p>
+    </header>
+
+    <div class="main-content">
+        <!-- Chap tomon: Ro'yxatdan o'tkazish formasi -->
+        <div class="card">
+            <h2>Yangi talaba</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="fullName">Ism va Familiya</label>
+                    <input type="text" id="fullName" placeholder="Eshmatov Toshmat" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon raqam</label>
+                    <input type="tel" id="phone" placeholder="+998 (90) 123-4567" required>
+                </div>
+                <div class="form-group">
+                    <label for="course">Kursni tanlang</label>
+                    <select id="course" required>
+                        <option value="" disabled selected>Kursni tanlang...</option>
+                        <option value="Frontend (React)">Frontend (React)</option>
+                        <option value="Backend (Python)">Backend (Python)</option>
+                        <option value="Grafik Dizayn">Grafik Dizayn</option>
+                        <option value="SMM Marketing">SMM Marketing</option>
+                    </select>
+                </div>
+                <button type="submit">Ro'yxatga qo'shish</button>
+            </form>
+        </div>
+
+        <!-- O'ng tomon: Talabalar ro'yxati jadvali -->
+        <div class="card">
+            <h2>Ro'yxatdan o'tgan talabalar</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ism Familiya</th>
+                            <th>Telefon</th>
+                            <th>Kurs</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Ma'lumotlar JS orqali qo'shiladi -->
+                        <tr>
+                            <td colspan="4" class="empty-state" id="emptyRow">Hozircha talabalar yo'q</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let studentId = 1;
+    const studentForm = document.getElementById('studentForm');
+    const studentTableBody = document.getElementById('studentTableBody');
+    const emptyRow = document.getElementById('emptyRow');
+
+    studentForm.addEventListener('submit', function(e) {
+        e.preventDefault(); // Sahifa yangilanib ketishini oldini oladi
+
+        // Qiymatlarni olish
+        const fullName = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        const course = document.getElementById('course').value;
+
+        // Agar birinchi talaba bo'lsa "Hozircha talabalar yo'q" yozuvini o'chirish
+        if (studentId === 1) {
+            studentTableBody.innerHTML = '';
+        }
+
+        // Yangi qator (row) yaratish
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>#${studentId++}</td>
+            <td style="font-weight: 500;">${fullName}</td>
+            <td>${phone}</td>
+            <td><span class="badge">${course}</span></td>
+        `;
+
+        // Jadvalga qo'shish
+        studentTableBody.appendChild(row);
+
+        // Formani tozalash
+        studentForm.reset();
+    });
+</script>
+
+</body>
+</html>

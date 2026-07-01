@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ustozlar Contact</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#2563eb;
+}
+
+select{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#f1f5f9;
+    font-size:17px;
+    margin-bottom:20px;
+}
+
+.teachers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.teacher{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:18px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+    text-align:center;
+}
+
+.teacher:hover{
+    transform:translateY(-5px);
+}
+
+.info{
+    margin-top:25px;
+    background:#f8fafc;
+    border-left:5px solid #2563eb;
+    padding:20px;
+    border-radius:12px;
+    display:none;
+}
+
+.info h2{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.phone{
+    color:#16a34a;
+    font-weight:bold;
+}
+
+.subject{
+    color:#64748b;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📚 Ustozlar Contact Markazi</h1>
+
+    <select id="subjectSelect">
+        <option value="">Fan tanlang</option>
+        <option value="english">Ingliz Tili</option>
+        <option value="russian">Rus Tili</option>
+        <option value="programming">Dasturlash</option>
+    </select>
+
+    <div class="teachers" id="teachers"></div>
+
+    <div class="info" id="info"></div>
+
+</div>
+
+<script>
+
+const data = {
+    english:[
+        {
+            name:"Riyana",
+            phone:"+998 90 123 45 67",
+            about:"IELTS va General English ustozi."
+        },
+        {
+            name:"Diyorbek",
+            phone:"+998 90 234 56 78",
+            about:"Speaking va Grammar bo'yicha mutaxassis."
+        },
+        {
+            name:"Nodira",
+            phone:"+998 90 345 67 89",
+            about:"Beginner va Intermediate guruhlar ustozi."
+        }
+    ],
+
+    russian:[
+        {
+            name:"Riyana",
+            phone:"+998 90 456 78 90",
+            about:"Rus tili grammatikasi va muloqot ustozi."
+        }
+    ],
+
+    programming:[
+        {
+            name:"Dostonbek",
+            phone:"+998 90 567 89 01",
+            about:"Back-end Developer. Node.js, Express va Database bilan ishlaydi."
+        },
+        {
+            name:"Maxkamboy",
+            phone:"+998 90 678 90 12",
+            about:"Front-end Developer. HTML, CSS, JavaScript va React mutaxassisi."
+        }
+    ]
+};
+
+const select = document.getElementById("subjectSelect");
+const teachersDiv = document.getElementById("teachers");
+const infoDiv = document.getElementById("info");
+
+select.addEventListener("change", ()=>{
+
+    teachersDiv.innerHTML="";
+    infoDiv.style.display="none";
+
+    const subject = select.value;
+
+    if(!subject) return;
+
+    data[subject].forEach(teacher=>{
+
+        const card = document.createElement("div");
+        card.className="teacher";
+        card.innerHTML=`👨‍🏫 <h3>${teacher.name}</h3>`;
+
+        card.onclick=()=>{
+            infoDiv.style.display="block";
+
+            infoDiv.innerHTML=`
+                <h2>${teacher.name}</h2>
+                <p class="phone">📞 ${teacher.phone}</p>
+                <br>
+                <p>${teacher.about}</p>
+            `;
+        }
+
+        teachersDiv.appendChild(card);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
